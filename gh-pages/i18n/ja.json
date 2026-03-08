@@ -1,0 +1,43 @@
+{
+  "title": "フロントエンドキャッシュデモ",
+  "description": "6つのキャッシュレベルをインタラクティブに学ぶ",
+  "levels": {
+    "component": "コンポーネントキャッシュ",
+    "componentDesc": "React.memo、useMemo、useCallbackによるUI再レンダリングの最適化",
+    "runtime": "ランタイムメモリキャッシュ",
+    "runtimeDesc": "APIレスポンスや計算結果をRAMに一時保存",
+    "persistent": "永続キャッシュ",
+    "persistentDesc": "localStorage/IndexedDBによるデータ永続化",
+    "serviceWorker": "Service Workerキャッシュ",
+    "serviceWorkerDesc": "プロキシーレイヤーによるネットワークリクエスト制御",
+    "http": "HTTPキャッシュ",
+    "httpDesc": "Cache-Control、ETagによるブラウザ組み込みキャッシュ",
+    "cdn": "CDNエッジキャッシュ",
+    "cdnDesc": "世界に分布するCDNサーバーによるキャッシュ"
+  },
+  "actions": {
+    "testComponentCache": "コンポーネントキャッシュをテスト",
+    "testRuntimeCache": "メモリキャッシュをテスト",
+    "testPersistentCache": "永続キャッシュをテスト",
+    "testServiceWorker": "Service Workerをテスト",
+    "clearCache": "キャッシュをクリア",
+    "switchLanguage": "言語を切り替え"
+  },
+  "results": {
+    "componentRendered": "コンポーネントがレンダリングされました",
+    "componentSkipped": "キャッシュによりレンダリングをスキップしました",
+    "fetchedFromApi": "APIからフェッチしました",
+    "fetchedFromCache": "キャッシュから返しました",
+    "savedToStorage": "ストレージに保存しました",
+    "loadedFromStorage": "ストレージから読み込みました",
+    "swNotSupported": "Service Workerはサポートされていません",
+    "swRegistered": "Service Workerを登録しました",
+    "cacheCleared": "キャッシュをクリアしました"
+  },
+  "labels": {
+    "cacheLevel": "キャッシュレベル",
+    "status": "ステータス",
+    "result": "結果",
+    "language": "言語"
+  }
+}

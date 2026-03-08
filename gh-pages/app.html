@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Cache Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .language-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .lang-btn {
+      padding: 8px 16px;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    .lang-btn:hover, .lang-btn.active {
+      background: white;
+      color: #667eea;
+    }
+    .cache-levels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+    .cache-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .cache-card:hover {
+      transform: translateY(-5px);
+    }
+    .cache-card h3 {
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cache-card .level-num {
+      background: #667eea;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    .cache-card .desc {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .cache-card .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #5568d3;
+    }
+    .btn-secondary {
+      background: #e0e7ff;
+      color: #667eea;
+    }
+    .btn-secondary:hover {
+      background: #c7d2fe;
+    }
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .result.show {
+      display: block;
+    }
+    .result.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .result.info {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .result.warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .cache-info {
+      margin-top: 12px;
+      padding: 10px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #444;
+    }
+    .visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      margin: 10px 0;
+    }
+    .cache-visual {
+      display: flex;
+      gap: 4px;
+    }
+    .cache-block {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background: #e5e7eb;
+      transition: background 0.3s;
+    }
+    .cache-block.active {
+      background: #667eea;
+    }
+    footer {
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+body>
+  <div class="container">
+    <header>
+      <h1 data-i18n="title">Frontend Cache Demo</h1>
+      <p data-i18n="description">Learn 6 cache levels interactively</p>
+    </header>
+
+    <div class="language-switcher">
+      <button class="lang-btn active" data-lang="ja">日本語</button>
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="zh">中文</button>
+    </div>
+
+    <div class="cache-levels">
+      <div class="cache-card">
+        <h3><span class="level-num">1</span> <span data-i18n="levels.component">Component Cache</span></h3>
+        <p class="desc" data-i18n="levels.componentDesc">UI re-render optimization using React.memo</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="test-component" data-i18n="actions.testComponentCache">Test Component Cache</button>
+        </div>
+        <div class="cache-info" id="component-info">Render count: 0</div>
+        <div class="result" id="component-result"></div>
+      </div>
+
+      <div class="cache-card">
+        <h3><span class="level-num">2</span> <span data-i18n="levels.runtime">Runtime Memory Cache</span></h3>
+        <p class="desc" data-i18n="levels.runtimeDesc">Store API responses in RAM</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="test-runtime" data-i18n="actions.testRuntimeCache">Test Memory Cache</button>
+        </div>
+        <div class="cache-info" id="runtime-info">Cache size: 0</div>
+        <div class="result" id="runtime-result"></div>
+      </div>
+
+      <div class="cache-card">
+        <h3><span class="level-num">3</span> <span data-i18n="levels.persistent">Persistent Cache</span></h3>
+        <p class="desc" data-i18n="levels.persistentDesc">localStorage/IndexedDB persistence</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="test-persistent" data-i18n="actions.testPersistentCache">Test Persistent Cache</button>
+          <button class="btn btn-secondary" id="clear-persistent" data-i18n="actions.clearCache">Clear</button>
+        </div>
+        <div class="cache-info" id="persistent-info">Storage: empty</div>
+        <div class="result" id="persistent-result"></div>
+      </div>
+
+      <div class="cache-card">
+        <h3><span class="level-num">4</span> <span data-i18n="levels.serviceWorker">Service Worker Cache</span></h3>
+        <p class="desc" data-i18n="levels.serviceWorkerDesc">Network request proxy control</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="test-sw" data-i18n="actions.testServiceWorker">Test Service Worker</button>
+        </div>
+        <div class="cache-info" id="sw-info">SW: not registered</div>
+        <div class="result" id="sw-result"></div>
+      </div>
+
+      <div class="cache-card">
+        <h3><span class="level-num">5</span> <span data-i18n="levels.http">HTTP Cache</span></h3>
+        <p class="desc" data-i18n="levels.httpDesc">Browser built-in caching</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="test-http">Test HTTP Cache</button>
+        </div>
+        <div class="cache-info" id="http-info">Status: ready</div>
+        <div class="result" id="http-result"></div>
+      </div>
+
+      <div class="cache-card">
+        <h3><span class="level-num">6</span> <span data-i18n="levels.cdn">CDN Edge Cache</span></h3>
+        <p class="desc" data-i18n="levels.cdnDesc">Global CDN distribution</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="test-cdn">Test CDN Cache</button>
+        </div>
+        <div class="cache-info" id="cdn-info">CDN: simulated</div>
+        <div class="result" id="cdn-result"></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Frontend Cache Demo - Based on Qiita article</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

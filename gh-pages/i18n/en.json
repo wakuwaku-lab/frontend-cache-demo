@@ -1,0 +1,43 @@
+{
+  "title": "Frontend Cache Demo",
+  "description": "Learn 6 cache levels interactively",
+  "levels": {
+    "component": "Component Cache",
+    "componentDesc": "UI re-render optimization using React.memo, useMemo, useCallback",
+    "runtime": "Runtime Memory Cache",
+    "runtimeDesc": "Temporarily store API responses and computed results in RAM",
+    "persistent": "Persistent Cache",
+    "persistentDesc": "Data persistence using localStorage/IndexedDB",
+    "serviceWorker": "Service Worker Cache",
+    "serviceWorkerDesc": "Network request control via proxy layer",
+    "http": "HTTP Cache",
+    "httpDesc": "Browser built-in caching via Cache-Control, ETag",
+    "cdn": "CDN Edge Cache",
+    "cdnDesc": "Cache distributed across worldwide CDN servers"
+  },
+  "actions": {
+    "testComponentCache": "Test Component Cache",
+    "testRuntimeCache": "Test Memory Cache",
+    "testPersistentCache": "Test Persistent Cache",
+    "testServiceWorker": "Test Service Worker",
+    "clearCache": "Clear Cache",
+    "switchLanguage": "Switch Language"
+  },
+  "results": {
+    "componentRendered": "Component rendered",
+    "componentSkipped": "Render skipped due to cache",
+    "fetchedFromApi": "Fetched from API",
+    "fetchedFromCache": "Returned from cache",
+    "savedToStorage": "Saved to storage",
+    "loadedFromStorage": "Loaded from storage",
+    "swNotSupported": "Service Worker not supported",
+    "swRegistered": "Service Worker registered",
+    "cacheCleared": "Cache cleared"
+  },
+  "labels": {
+    "cacheLevel": "Cache Level",
+    "status": "Status",
+    "result": "Result",
+    "language": "Language"
+  }
+}
